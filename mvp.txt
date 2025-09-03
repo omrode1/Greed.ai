@@ -1,0 +1,99 @@
+MVP Definition: "Need vs Want Scorer"
+Core Flow
+
+User inputs:
+
+Current age
+
+Monthly income
+
+Monthly liabilities (loans, EMIs, rent, etc.)
+
+Savings goal (optional, but good to have)
+
+The item they want to buy (name + price)
+
+AI/Rule Engine:
+
+Categorizes: Need / Want / Luxury (Necessity can be merged into Need for v1).
+
+Computes a Buy Score (0–100):
+
+0–40 → not advisable right now
+
+40–70 → possible but reconsider
+
+70–100 → okay to buy
+
+Output:
+
+Classification + score
+
+A short reasoning (example: “This item is 20% of your monthly income and you already have high liabilities. This is a Want, better to delay purchase.”)
+
+Architecture for MVP
+
+Frontend:
+
+Option A: Next.js + Tailwind (fast, modern look)
+
+Option B: Streamlit (super fast to prototype, but less trendy UI)
+
+Backend / Scoring Logic:
+
+FastAPI or Flask with a simple scoring function
+
+For categorization: start rule-based (price-to-income ratio, liabilities, essential categories like “food, rent, medicine” vs “gadgets, clothes”)
+
+Later: fine-tune with AI model to learn user habits
+
+Database: SQLite or Firebase (store users + purchase logs for insights)
+
+Scoring Logic (Simple v1)
+Disposable Income = Income – Liabilities
+Item Cost Ratio = Item Price / Disposable Income
+
+Rules:
+- If category ∈ [food, rent, medicine, transport] → Necessity
+- If category ∈ [clothes, gadgets, restaurants] → Want
+- If category ∈ [luxury brands, premium electronics] → Luxury
+
+Score:
+- If Item Cost Ratio < 0.1 → +40 points
+- If Item Cost Ratio < 0.3 → +20 points
+- If Item Cost Ratio > 0.5 → –30 points
+- If Savings Goal is set and spending hurts savings → –20 points
+
+UI Mockup (Minimal)
+
+Input card (Age, Income, Liabilities, Item name + price)
+
+“Evaluate” button
+
+Result card with:
+
+Category (Need / Want / Luxury)
+
+Score bar
+
+Recommendation text
+
+Extensions after MVP
+
+Personal AI coach: learns user’s buying patterns
+
+Peer comparison: how people in similar income brackets spend
+
+Gamification: badges for saving decisions
+
+Integration with budgeting apps / UPI
+
+Build Timeline (MVP)
+
+Day 1–2: UI (Next.js + Tailwind template)
+
+Day 3: Basic rule engine in FastAPI
+
+Day 4: Hook API to UI, display score + reasoning
+
+Day 5: Deploy (Vercel + Render/Heroku)
